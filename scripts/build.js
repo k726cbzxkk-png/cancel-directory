@@ -1,8 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const root = path.join(__dirname, "..");
 const SITE = "https://cancel-directory.k726cbzxkk.workers.dev";
+
+const root = path.join(__dirname, "..");
 const publicDir = path.join(root, "public");
 const services = JSON.parse(
   fs.readFileSync(path.join(root, "data", "services.json"), "utf8")
@@ -18,7 +19,7 @@ function esc(text) {
 }
 
 // Skeleti i përbashkët i çdo faqeje
-function layout({ title, description, body }) {
+function layout({ title, description, body, path: pagePath }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,6 +27,11 @@ function layout({ title, description, body }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${SITE}${pagePath}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${SITE}${pagePath}">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -67,6 +73,7 @@ ${steps}
     title: `How to cancel ${s.name}: direct link and steps`,
     description: `Cancel ${s.name} in ${s.steps.length} steps. Direct link to the cancel page.`,
     body,
+    path: `/${s.slug}/`,
   });
 }
 
@@ -85,17 +92,38 @@ ${items}
     title: "How to cancel any subscription",
     description: "Step-by-step guides to cancel Netflix, Spotify and other subscriptions.",
     body,
+    path: "/",
   });
 }
 
-// Shkruaj skedarët
+// Shkruaj faqet e shërbimeve
 for (const s of services) {
   const dir = path.join(publicDir, s.slug);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), servicePage(s));
 }
 
+// Shkruaj faqen kryesore
 const sorted = [...services].sort((a, b) => a.name.localeCompare(b.name));
 fs.writeFileSync(path.join(publicDir, "index.html"), homePage(sorted));
 
-console.log(`Built ${services.length} service pages + home page`);
+// Sitemap
+const urls = [
+  { loc: `${SITE}/`, lastmod: new Date().toISOString().slice(0, 10) },
+  ...services.map((s) => ({ loc: `${SITE}/${s.slug}/`, lastmod: s.lastVerified })),
+];
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
+</urlset>
+`;
+fs.writeFileSync(path.join(publicDir, "sitemap.xml"), sitemap);
+
+// Robots
+fs.writeFileSync(
+  path.join(publicDir, "robots.txt"),
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`
+);
+
+console.log(`Built ${services.length} service pages + home page + sitemap + robots`);

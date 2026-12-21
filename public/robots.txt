@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cancel-directory.k726cbzxkk.workers.dev/sitemap.xml
