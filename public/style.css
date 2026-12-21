@@ -1,0 +1,91 @@
+:root {
+  --ink: #17212b;
+  --muted: #5b6875;
+  --paper: #f6f8fa;
+  --card: #ffffff;
+  --line: #d9e0e6;
+  --accent: #0a6c74;
+  --accent-dark: #07484e;
+  --warn: #c2410c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+.site-header a {
+  display: inline-block;
+  padding: 1rem 0;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 2rem 0 0.5rem;
+}
+
+.meta {
+  color: var(--muted);
+  margin: 0 0 1.5rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.button:hover, .button:focus-visible {
+  background: var(--accent-dark);
+}
+
+.difficulty {display: flex; align-items: center; gap: 0.75rem; margin: 1.5rem 0;}
+.bars{ display: flex; gap: 4px;}
+.bars span { width: 28px; height: 10px; border-radius: 2px; background: var(--line);}
+.bars span.on {background: var(--warn);}
+
+ol.steps {
+  padding-left: 1.25rem;
+}
+ol.steps li {
+  margin-bottom: 0.75rem;
+  padding-left: 0.25rem;
+}
+
+.note {
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0;
+}
+
+.site-footer {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 2rem 0 3rem;
+}
