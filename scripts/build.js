@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
+const SITE = "https://cancel-directory.k726cbzxkk.workers.dev";
 const publicDir = path.join(root, "public");
 const services = JSON.parse(
   fs.readFileSync(path.join(root, "data", "services.json"), "utf8")
