@@ -31,7 +31,7 @@
   },
   {
     "slug":"youtube-premium",
-    "name":"Youtube Premium",
+    "name":"YouTube Premium",
     "category":"Streaming",
     "cancelUrl":"https://www.youtube.com/paid_memberships",
     "difficulty":2,
@@ -43,5 +43,21 @@
     ],
     "notes":"You can pause the membership instead of cancelling",
     "lastVerified":"2026-12-21"
+  },
+  {
+    "slug":"amazon prime",
+    "name": "Amazon Prime",
+    "category": "Streaming",
+    "cancelUrl": "https://www.amazon.com/mm/pipeline/cancellation",
+    "difficulty": 3,
+    "steps": [
+      "Sign in to the Amazon site where you started your membership.",
+      "Open Account & Lists and select Prime Membership.",
+      "Open Manage Membership and select End Membership. If you see Update, cancel and more instead, open it and select Cancel membership.",
+      "Select Continue to cancel if prompted.",
+      "On the final screen, confirm by selecting End on [date] or the equivalent cancellation button."
+    ],
+    "notes": "You can keep your Prime benefits until the end of your current billing period.",
+    "lastVerified": "2026-12-21"
   }
 ]
