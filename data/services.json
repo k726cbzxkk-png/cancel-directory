@@ -59,5 +59,229 @@
     ],
     "notes": "You can keep your Prime benefits until the end of your current billing period.",
     "lastVerified": "2026-12-21"
+  },
+  {
+    "slug": "disney-plus",
+    "name": "Disney+",
+    "category": "Streaming",
+    "cancelUrl": "https://www.disneyplus.com/account",
+    "difficulty": 1,
+    "steps": [
+      "Sign in to Disney+ in a web browser.",
+      "Open your profile menu and select Account.",
+      "Select your Disney+ subscription.",
+      "Select Cancel Subscription.",
+      "Select Complete Cancellation to confirm."
+    ],
+    "notes": "You keep access until the end of your current subscription term. If you subscribed through a third party, cancel through that provider.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "apple-music",
+    "name": "Apple Music",
+    "category": "Music",
+    "cancelUrl": "https://music.apple.com/account",
+    "difficulty": 1,
+    "steps": [
+      "Sign in to Apple Music with the Apple Account used for the subscription.",
+      "Open Account Settings.",
+      "Find Subscriptions and select Manage.",
+      "Select Edit next to Apple Music.",
+      "Select Cancel Subscription and confirm."
+    ],
+    "notes": "On iPhone or iPad, you can also go to Settings > your name > Subscriptions > Apple Music. Paid access normally continues until the subscription expires.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "adobe",
+    "name": "Adobe",
+    "category": "Software",
+    "cancelUrl": "https://account.adobe.com/plans",
+    "difficulty": 3,
+    "steps": [
+      "Sign in to your Adobe account.",
+      "Open Plans and payment.",
+      "Select Manage plan for the plan you want to cancel.",
+      "Select Cancel your plan.",
+      "Select a reason, continue to cancellation, and confirm."
+    ],
+    "notes": "An annual plan billed monthly may have an early cancellation fee. Review the fee before confirming. Cancel each plan separately.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "apple-tv",
+    "name": "Apple TV",
+    "category": "Streaming",
+    "cancelUrl": "https://tv.apple.com/settings",
+    "difficulty": 1,
+    "steps": [
+      "Sign in to Apple TV with the Apple Account used for the subscription.",
+      "Open Account Settings.",
+      "Find Subscriptions and select Manage.",
+      "Select Edit next to the Apple TV subscription.",
+      "Select Cancel Subscription and confirm."
+    ],
+    "notes": "On iPhone or iPad, you can also cancel under Settings > your name > Subscriptions. You normally keep access until the subscription expires.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "linkedin-premium",
+    "name": "LinkedIn Premium",
+    "category": "Career",
+    "cancelUrl": "https://www.linkedin.com/premium/manage/",
+    "difficulty": 2,
+    "steps": [
+      "Sign in to LinkedIn.",
+      "Open your profile menu and select Premium features.",
+      "Select Manage your subscription.",
+      "Open Purchases and select your active subscription.",
+      "Select Cancel subscription and confirm."
+    ],
+    "notes": "Paid Premium access normally lasts until the end of the billing cycle. Canceling a free trial may end access immediately. Cancel at least one day before renewal.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "duolingo",
+    "name": "Duolingo",
+    "category": "Education",
+    "cancelUrl": "https://www.duolingo.com/settings/subscription",
+    "difficulty": 2,
+    "steps": [
+      "Sign in to Duolingo in a web browser.",
+      "Open Settings.",
+      "Select Manage Subscription.",
+      "Select Cancel Subscription.",
+      "Follow the prompts to confirm."
+    ],
+    "notes": "If you subscribed through Apple or Google Play, cancel in that store instead. You normally keep Super or Max access until the end of the paid period.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "hbo-max",
+    "name": "HBO Max",
+    "category": "Streaming",
+    "cancelUrl": "https://www.hbomax.com/account",
+    "difficulty": 2,
+    "steps": [
+      "Sign in to HBO Max in a web browser.",
+      "Open your profile and select Subscription.",
+      "Select Manage Subscription.",
+      "Select Cancel Subscription.",
+      "Follow the prompts to confirm."
+    ],
+    "notes": "If your subscription is billed by a third party, you may need to cancel through that provider. Access normally continues until the end of the billing period.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "hulu",
+    "name": "Hulu",
+    "category": "Streaming",
+    "cancelUrl": "https://secure.hulu.com/account",
+    "difficulty": 2,
+    "steps": [
+      "Sign in to your Hulu account in a web browser.",
+      "Find Your Subscription.",
+      "Select Cancel.",
+      "Continue through the cancellation prompts.",
+      "Confirm the cancellation."
+    ],
+    "notes": "Hulu may offer a pause or a different plan before final confirmation. If billed through a partner, cancel through that partner.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "canva",
+    "name": "Canva",
+    "category": "Design",
+    "cancelUrl": "https://www.canva.com/settings/billing-and-plans",
+    "difficulty": 1,
+    "steps": [
+      "Sign in to Canva.",
+      "Open Account Settings.",
+      "Select Billing & plans.",
+      "Find your paid plan and select Cancel subscription.",
+      "Follow the prompts to confirm."
+    ],
+    "notes": "Your account and designs remain available after cancellation. Your plan normally switches to Canva Free when the paid period ends.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "dropbox",
+    "name": "Dropbox",
+    "category": "Cloud Storage",
+    "cancelUrl": "https://www.dropbox.com/account/plan",
+    "difficulty": 2,
+    "steps": [
+      "Sign in to Dropbox in a web browser.",
+      "Open your account menu and select Settings.",
+      "Select the Plan tab.",
+      "Select Cancel plan.",
+      "Follow the prompts and confirm."
+    ],
+    "notes": "After the paid period ends, your account may downgrade to Dropbox Basic. If you are over the free storage limit, syncing may stop.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "nordvpn",
+    "name": "NordVPN",
+    "category": "VPN",
+    "cancelUrl": "https://my.nordaccount.com/dashboard/nordvpn/",
+    "difficulty": 2,
+    "steps": [
+      "Sign in to your Nord Account.",
+      "Open the NordVPN subscription.",
+      "Select Billing or Subscription management.",
+      "Turn off automatic renewal.",
+      "Confirm the change."
+    ],
+    "notes": "Turning off automatic renewal does not normally end your current paid subscription. You can use NordVPN until the expiration date.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "chatgpt-plus",
+    "name": "ChatGPT Plus",
+    "category": "AI",
+    "cancelUrl": "https://chatgpt.com/#settings",
+    "difficulty": 1,
+    "steps": [
+      "Sign in to ChatGPT in a web browser.",
+      "Open your account menu and select Settings.",
+      "Select Billing.",
+      "Under Cancel plan, select Cancel.",
+      "Confirm the cancellation."
+    ],
+    "notes": "Cancel at least 24 hours before renewal to avoid the next charge. If you subscribed through Apple or Google Play, cancel through that store.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "xbox-game-pass",
+    "name": "Xbox Game Pass",
+    "category": "Gaming",
+    "cancelUrl": "https://account.microsoft.com/services",
+    "difficulty": 1,
+    "steps": [
+      "Sign in to your Microsoft account.",
+      "Open Services & subscriptions.",
+      "Find your Xbox Game Pass subscription.",
+      "Select Manage.",
+      "Select Cancel subscription or Turn off recurring billing and confirm."
+    ],
+    "notes": "If Turn on recurring billing is displayed, recurring billing is already off. Review the expiration date before confirming any cancellation option.",
+    "lastVerified": "2026-12-22"
+  },
+  {
+    "slug": "playstation-plus",
+    "name": "PlayStation Plus",
+    "category": "Gaming",
+    "cancelUrl": "https://www.playstation.com/acct/management/",
+    "difficulty": 1,
+    "steps": [
+      "Sign in to PlayStation Account Management.",
+      "Open Subscriptions.",
+      "Find PlayStation Plus.",
+      "Select Cancel.",
+      "Confirm the cancellation."
+    ],
+    "notes": "You keep PlayStation Plus benefits until the next payment date. You can reactivate the subscription before it expires.",
+    "lastVerified": "2026-12-22"
   }
 ]
