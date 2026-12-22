@@ -19,8 +19,9 @@ function esc(text) {
 }
 
 // Skeleti i përbashkët i çdo faqeje
-function layout({ title, description, body, path: pagePath }) {
-  return `<!DOCTYPE html>
+function layout({ title, description, body, path: pagePath, wide }) {
+  const w = wide ? "wrap wrap-wide" : "wrap";
+return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -36,13 +37,13 @@ function layout({ title, description, body, path: pagePath }) {
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap"><a href="/">Cancel Directory</a></div>
+    <div class="${w}"><a href="/">Cancel Directory</a></div>
   </header>
-  <main class="wrap">
+  <main class="${w}">
 ${body}
   </main>
   <footer class="site-footer">
-    <div class="wrap">Always confirm on the service's own website. Menus change.</div>
+    <div class="${w}">Always confirm on the service's own website. Menus change. Logos are trademarks of their respective owners; this site is not affiliated with them.</div>
   </footer>
 </body>
 </html>
@@ -77,22 +78,72 @@ ${steps}
   });
 }
 
+function slugify(t) {
+  return t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function logoFor(s) {
+  for (const ext of ["svg", "png", "webp"]) {
+    if (fs.existsSync(path.join(publicDir, "logos", `${s.slug}.${ext}`))) {
+      return `/logos/${s.slug}.${ext}`;
+    }
+  }
+  return null;
+}
+
+function card(s) {
+  const logo = logoFor(s);
+  const logoHtml = logo
+    ? `<img src="${logo}" alt="${esc(s.name)} logo" width="72" height="72" loading="lazy">`
+    : `<span class="logo-fallback" aria-hidden="true">${esc(s.name.charAt(0))}</span>`;
+  return `      <a class="card" href="/${esc(s.slug)}/" data-category="${slugify(s.category)}" data-pop="${s.popularity || 0}" data-diff="${s.difficulty}">
+        <div class="card-logo">${logoHtml}</div>
+        <h2 class="card-name">${esc(s.name)}</h2>
+        <p class="card-cta">Cancel ${esc(s.name)} in ${s.steps.length} steps</p>
+      </a>`;
+}
+
 function homePage(list) {
-  const items = list
-    .map((s) => `      <li><a href="/${esc(s.slug)}/">${esc(s.name)}</a> <span class="meta">${esc(s.category)}</span></li>`)
-    .join("\n");
+  const byPop = [...list].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+  const cats = [...new Set(list.map((s) => s.category))].sort();
+  const chips = [
+    `<button class="chip is-active" data-cat="all" aria-pressed="true">All</button>`,
+    ...cats.map(
+      (c) => `<button class="chip" data-cat="${slugify(c)}" aria-pressed="false">${esc(c)}</button>`
+    ),
+  ].join("\n      ");
 
   const body = `    <h1>How to cancel any subscription</h1>
     <p class="meta">Direct links and exact steps. No hunting through menus.</p>
-    <ul class="list">
-${items}
-    </ul>`;
+
+    <nav class="chips" aria-label="Categories">
+      ${chips}
+    </nav>
+
+    <div class="toolbar">
+      <h2 id="list-title">Most popular</h2>
+      <label>Sort by
+        <select id="sort">
+          <option value="pop">Most popular</option>
+          <option value="easy">Easiest first</option>
+          <option value="hard">Hardest first</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid" id="grid">
+${byPop.map(card).join("\n")}
+    </div>
+
+    <p class="more"><button class="button" id="see-all" type="button">See all</button></p>
+    <script src="/app.js" defer></script>`;
 
   return layout({
     title: "How to cancel any subscription",
     description: "Step-by-step guides to cancel Netflix, Spotify and other subscriptions.",
     body,
     path: "/",
+    wide: true,
   });
 }
 
@@ -104,8 +155,7 @@ for (const s of services) {
 }
 
 // Shkruaj faqen kryesore
-const sorted = [...services].sort((a, b) => a.name.localeCompare(b.name));
-fs.writeFileSync(path.join(publicDir, "index.html"), homePage(sorted));
+fs.writeFileSync(path.join(publicDir, "index.html"), homePage(services));
 
 // Sitemap
 const urls = [

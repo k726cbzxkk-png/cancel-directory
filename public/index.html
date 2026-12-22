@@ -14,34 +14,135 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap"><a href="/">Cancel Directory</a></div>
+    <div class="wrap wrap-wide"><a href="/">Cancel Directory</a></div>
   </header>
-  <main class="wrap">
+  <main class="wrap wrap-wide">
     <h1>How to cancel any subscription</h1>
     <p class="meta">Direct links and exact steps. No hunting through menus.</p>
-    <ul class="list">
-      <li><a href="/adobe/">Adobe</a> <span class="meta">Software</span></li>
-      <li><a href="/amazon prime/">Amazon Prime</a> <span class="meta">Streaming</span></li>
-      <li><a href="/apple-music/">Apple Music</a> <span class="meta">Music</span></li>
-      <li><a href="/apple-tv/">Apple TV</a> <span class="meta">Streaming</span></li>
-      <li><a href="/canva/">Canva</a> <span class="meta">Design</span></li>
-      <li><a href="/chatgpt-plus/">ChatGPT Plus</a> <span class="meta">AI</span></li>
-      <li><a href="/disney-plus/">Disney+</a> <span class="meta">Streaming</span></li>
-      <li><a href="/dropbox/">Dropbox</a> <span class="meta">Cloud Storage</span></li>
-      <li><a href="/duolingo/">Duolingo</a> <span class="meta">Education</span></li>
-      <li><a href="/hbo-max/">HBO Max</a> <span class="meta">Streaming</span></li>
-      <li><a href="/hulu/">Hulu</a> <span class="meta">Streaming</span></li>
-      <li><a href="/linkedin-premium/">LinkedIn Premium</a> <span class="meta">Career</span></li>
-      <li><a href="/netflix/">Netflix</a> <span class="meta">Streaming</span></li>
-      <li><a href="/nordvpn/">NordVPN</a> <span class="meta">VPN</span></li>
-      <li><a href="/playstation-plus/">PlayStation Plus</a> <span class="meta">Gaming</span></li>
-      <li><a href="/spotify/">Spotify Premium</a> <span class="meta">Music</span></li>
-      <li><a href="/xbox-game-pass/">Xbox Game Pass</a> <span class="meta">Gaming</span></li>
-      <li><a href="/youtube-premium/">YouTube Premium</a> <span class="meta">Streaming</span></li>
-    </ul>
+
+    <nav class="chips" aria-label="Categories">
+      <button class="chip is-active" data-cat="all" aria-pressed="true">All</button>
+      <button class="chip" data-cat="ai" aria-pressed="false">AI</button>
+      <button class="chip" data-cat="career" aria-pressed="false">Career</button>
+      <button class="chip" data-cat="cloud-storage" aria-pressed="false">Cloud Storage</button>
+      <button class="chip" data-cat="design" aria-pressed="false">Design</button>
+      <button class="chip" data-cat="education" aria-pressed="false">Education</button>
+      <button class="chip" data-cat="gaming" aria-pressed="false">Gaming</button>
+      <button class="chip" data-cat="music" aria-pressed="false">Music</button>
+      <button class="chip" data-cat="software" aria-pressed="false">Software</button>
+      <button class="chip" data-cat="streaming" aria-pressed="false">Streaming</button>
+      <button class="chip" data-cat="vpn" aria-pressed="false">VPN</button>
+    </nav>
+
+    <div class="toolbar">
+      <h2 id="list-title">Most popular</h2>
+      <label>Sort by
+        <select id="sort">
+          <option value="pop">Most popular</option>
+          <option value="easy">Easiest first</option>
+          <option value="hard">Hardest first</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="grid" id="grid">
+      <a class="card" href="/netflix/" data-category="streaming" data-pop="100" data-diff="1">
+        <div class="card-logo"><img src="/logos/netflix.svg" alt="Netflix logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Netflix</h2>
+        <p class="card-cta">Cancel Netflix in 4 steps</p>
+      </a>
+      <a class="card" href="/youtube-premium/" data-category="streaming" data-pop="97" data-diff="2">
+        <div class="card-logo"><img src="/logos/youtube-premium.png" alt="YouTube Premium logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">YouTube Premium</h2>
+        <p class="card-cta">Cancel YouTube Premium in 4 steps</p>
+      </a>
+      <a class="card" href="/spotify/" data-category="music" data-pop="95" data-diff="2">
+        <div class="card-logo"><img src="/logos/spotify.png" alt="Spotify Premium logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Spotify Premium</h2>
+        <p class="card-cta">Cancel Spotify Premium in 4 steps</p>
+      </a>
+      <a class="card" href="/amazon prime/" data-category="streaming" data-pop="85" data-diff="3">
+        <div class="card-logo"><img src="/logos/amazon prime.webp" alt="Amazon Prime logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Amazon Prime</h2>
+        <p class="card-cta">Cancel Amazon Prime in 5 steps</p>
+      </a>
+      <a class="card" href="/disney-plus/" data-category="streaming" data-pop="80" data-diff="1">
+        <div class="card-logo"><img src="/logos/disney-plus.png" alt="Disney+ logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Disney+</h2>
+        <p class="card-cta">Cancel Disney+ in 5 steps</p>
+      </a>
+      <a class="card" href="/chatgpt-plus/" data-category="ai" data-pop="80" data-diff="1">
+        <div class="card-logo"><span class="logo-fallback" aria-hidden="true">C</span></div>
+        <h2 class="card-name">ChatGPT Plus</h2>
+        <p class="card-cta">Cancel ChatGPT Plus in 5 steps</p>
+      </a>
+      <a class="card" href="/apple-music/" data-category="music" data-pop="70" data-diff="1">
+        <div class="card-logo"><img src="/logos/apple-music.svg" alt="Apple Music logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Apple Music</h2>
+        <p class="card-cta">Cancel Apple Music in 5 steps</p>
+      </a>
+      <a class="card" href="/canva/" data-category="design" data-pop="70" data-diff="1">
+        <div class="card-logo"><img src="/logos/canva.webp" alt="Canva logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Canva</h2>
+        <p class="card-cta">Cancel Canva in 5 steps</p>
+      </a>
+      <a class="card" href="/playstation-plus/" data-category="gaming" data-pop="70" data-diff="1">
+        <div class="card-logo"><span class="logo-fallback" aria-hidden="true">P</span></div>
+        <h2 class="card-name">PlayStation Plus</h2>
+        <p class="card-cta">Cancel PlayStation Plus in 5 steps</p>
+      </a>
+      <a class="card" href="/hulu/" data-category="streaming" data-pop="65" data-diff="2">
+        <div class="card-logo"><span class="logo-fallback" aria-hidden="true">H</span></div>
+        <h2 class="card-name">Hulu</h2>
+        <p class="card-cta">Cancel Hulu in 5 steps</p>
+      </a>
+      <a class="card" href="/duolingo/" data-category="education" data-pop="60" data-diff="2">
+        <div class="card-logo"><img src="/logos/duolingo.png" alt="Duolingo logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Duolingo</h2>
+        <p class="card-cta">Cancel Duolingo in 5 steps</p>
+      </a>
+      <a class="card" href="/hbo-max/" data-category="streaming" data-pop="60" data-diff="2">
+        <div class="card-logo"><span class="logo-fallback" aria-hidden="true">H</span></div>
+        <h2 class="card-name">HBO Max</h2>
+        <p class="card-cta">Cancel HBO Max in 5 steps</p>
+      </a>
+      <a class="card" href="/xbox-game-pass/" data-category="gaming" data-pop="56" data-diff="1">
+        <div class="card-logo"><img src="/logos/xbox-game-pass.png" alt="Xbox Game Pass logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Xbox Game Pass</h2>
+        <p class="card-cta">Cancel Xbox Game Pass in 5 steps</p>
+      </a>
+      <a class="card" href="/apple-tv/" data-category="streaming" data-pop="50" data-diff="1">
+        <div class="card-logo"><img src="/logos/apple-tv.webp" alt="Apple TV logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Apple TV</h2>
+        <p class="card-cta">Cancel Apple TV in 5 steps</p>
+      </a>
+      <a class="card" href="/adobe/" data-category="software" data-pop="40" data-diff="3">
+        <div class="card-logo"><img src="/logos/adobe.png" alt="Adobe logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">Adobe</h2>
+        <p class="card-cta">Cancel Adobe in 5 steps</p>
+      </a>
+      <a class="card" href="/nordvpn/" data-category="vpn" data-pop="40" data-diff="2">
+        <div class="card-logo"><img src="/logos/nordvpn.png" alt="NordVPN logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">NordVPN</h2>
+        <p class="card-cta">Cancel NordVPN in 5 steps</p>
+      </a>
+      <a class="card" href="/linkedin-premium/" data-category="career" data-pop="35" data-diff="2">
+        <div class="card-logo"><img src="/logos/linkedin-premium.png" alt="LinkedIn Premium logo" width="72" height="72" loading="lazy"></div>
+        <h2 class="card-name">LinkedIn Premium</h2>
+        <p class="card-cta">Cancel LinkedIn Premium in 5 steps</p>
+      </a>
+      <a class="card" href="/dropbox/" data-category="cloud-storage" data-pop="30" data-diff="2">
+        <div class="card-logo"><span class="logo-fallback" aria-hidden="true">D</span></div>
+        <h2 class="card-name">Dropbox</h2>
+        <p class="card-cta">Cancel Dropbox in 5 steps</p>
+      </a>
+    </div>
+
+    <p class="more"><button class="button" id="see-all" type="button">See all</button></p>
+    <script src="/app.js" defer></script>
   </main>
   <footer class="site-footer">
-    <div class="wrap">Always confirm on the service's own website. Menus change.</div>
+    <div class="wrap wrap-wide">Always confirm on the service's own website. Menus change. Logos are trademarks of their respective owners; this site is not affiliated with them.</div>
   </footer>
 </body>
 </html>

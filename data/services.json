@@ -5,6 +5,7 @@
     "category":"Streaming",
     "cancelUrl":"https://www.netflix.com/cancelplan",
     "difficulty":1,
+    "popularity":100,
     "steps":[
       "Sign in to Netflix on a web browser.",
       "Open your profile menu and choose Account.",
@@ -20,6 +21,7 @@
     "category":"Music",
     "cancelUrl":"https://www.spotify.com/account/subscription/",
     "difficulty":2,
+    "popularity":95,
     "steps":[
       "Sign in to spotify.com on a web browser (not the mobile app).",
       "Open Account, then Manage your plan.",
@@ -35,6 +37,7 @@
     "category":"Streaming",
     "cancelUrl":"https://www.youtube.com/paid_memberships",
     "difficulty":2,
+    "popularity":97,
     "steps":[
       "Sign in to YouTube on a web browser.",
       "Open Paid memberships from your profile menu.",
@@ -50,6 +53,7 @@
     "category": "Streaming",
     "cancelUrl": "https://www.amazon.com/mm/pipeline/cancellation",
     "difficulty": 3,
+    "popularity":85,
     "steps": [
       "Sign in to the Amazon site where you started your membership.",
       "Open Account & Lists and select Prime Membership.",
@@ -66,6 +70,7 @@
     "category": "Streaming",
     "cancelUrl": "https://www.disneyplus.com/account",
     "difficulty": 1,
+    "popularity":80,
     "steps": [
       "Sign in to Disney+ in a web browser.",
       "Open your profile menu and select Account.",
@@ -82,6 +87,7 @@
     "category": "Music",
     "cancelUrl": "https://music.apple.com/account",
     "difficulty": 1,
+    "popularity":70,
     "steps": [
       "Sign in to Apple Music with the Apple Account used for the subscription.",
       "Open Account Settings.",
@@ -98,6 +104,7 @@
     "category": "Software",
     "cancelUrl": "https://account.adobe.com/plans",
     "difficulty": 3,
+    "popularity":40,
     "steps": [
       "Sign in to your Adobe account.",
       "Open Plans and payment.",
@@ -114,6 +121,7 @@
     "category": "Streaming",
     "cancelUrl": "https://tv.apple.com/settings",
     "difficulty": 1,
+    "popularity":50,
     "steps": [
       "Sign in to Apple TV with the Apple Account used for the subscription.",
       "Open Account Settings.",
@@ -130,6 +138,7 @@
     "category": "Career",
     "cancelUrl": "https://www.linkedin.com/premium/manage/",
     "difficulty": 2,
+    "popularity":35,
     "steps": [
       "Sign in to LinkedIn.",
       "Open your profile menu and select Premium features.",
@@ -146,6 +155,7 @@
     "category": "Education",
     "cancelUrl": "https://www.duolingo.com/settings/subscription",
     "difficulty": 2,
+    "popularity":60,
     "steps": [
       "Sign in to Duolingo in a web browser.",
       "Open Settings.",
@@ -162,6 +172,7 @@
     "category": "Streaming",
     "cancelUrl": "https://www.hbomax.com/account",
     "difficulty": 2,
+    "popularity":60,
     "steps": [
       "Sign in to HBO Max in a web browser.",
       "Open your profile and select Subscription.",
@@ -178,6 +189,7 @@
     "category": "Streaming",
     "cancelUrl": "https://secure.hulu.com/account",
     "difficulty": 2,
+    "popularity":65,
     "steps": [
       "Sign in to your Hulu account in a web browser.",
       "Find Your Subscription.",
@@ -194,6 +206,7 @@
     "category": "Design",
     "cancelUrl": "https://www.canva.com/settings/billing-and-plans",
     "difficulty": 1,
+    "popularity":70,
     "steps": [
       "Sign in to Canva.",
       "Open Account Settings.",
@@ -210,6 +223,7 @@
     "category": "Cloud Storage",
     "cancelUrl": "https://www.dropbox.com/account/plan",
     "difficulty": 2,
+    "popularity":30,
     "steps": [
       "Sign in to Dropbox in a web browser.",
       "Open your account menu and select Settings.",
@@ -226,6 +240,7 @@
     "category": "VPN",
     "cancelUrl": "https://my.nordaccount.com/dashboard/nordvpn/",
     "difficulty": 2,
+    "popularity":40,
     "steps": [
       "Sign in to your Nord Account.",
       "Open the NordVPN subscription.",
@@ -242,6 +257,7 @@
     "category": "AI",
     "cancelUrl": "https://chatgpt.com/#settings",
     "difficulty": 1,
+    "popularity":80,
     "steps": [
       "Sign in to ChatGPT in a web browser.",
       "Open your account menu and select Settings.",
@@ -258,6 +274,7 @@
     "category": "Gaming",
     "cancelUrl": "https://account.microsoft.com/services",
     "difficulty": 1,
+    "popularity":56,
     "steps": [
       "Sign in to your Microsoft account.",
       "Open Services & subscriptions.",
@@ -274,6 +291,7 @@
     "category": "Gaming",
     "cancelUrl": "https://www.playstation.com/acct/management/",
     "difficulty": 1,
+    "popularity":70,
     "steps": [
       "Sign in to PlayStation Account Management.",
       "Open Subscriptions.",

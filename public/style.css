@@ -109,3 +109,88 @@ ol.steps li {
   margin: 0 0 0 0.5rem;
   font-size: 0.9rem;
 }
+
+.wrap-wide { max-width: 72rem; }
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0;
+}
+
+.chip {
+  font: inherit;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chip:hover { border-color: var(--accent); }
+.chip.is-active { background: var(--accent); border-color: var(--accent); color: #fff;}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.5rem 0 1rem;
+}
+.toolbar h2 { margin: 0; font-size: 1.25rem; }
+.toolbar select { font: inherit; padding: 0.3rem 0.5rem; margin-left: 0.4rem; }
+
+.grid {display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+@media (min-width: 640px) { .grid {grid-template-columns: repeat(3, 1fr);}}
+@media (min-width: 960px) { .grid {grid-template-columns: repeat(5, 1fr);}}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.75rem 1rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:hover, .card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(23, 33, 43, 0.12);
+}
+.card[hidden] { display: none; }
+
+.card-logo {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.card-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.logo-fallback {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.card-name { font-size: 1.1rem; margin: 0 0 0.35rem; }
+.card-cta { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+.more { text-align: center; margin: 2rem 0; }
+.more button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.more[hidden] {display: none;}
