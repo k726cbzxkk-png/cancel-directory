@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const SITE = "https://cancel-directory.k726cbzxkk.workers.dev";
+const OWNER = "Luis Cepele"; 
 
 const root = path.join(__dirname, "..");
 const publicDir = path.join(root, "public");
@@ -42,8 +43,11 @@ return `<!DOCTYPE html>
   <main class="${w}">
 ${body}
   </main>
-  <footer class="site-footer">
-    <div class="${w}">Always confirm on the service's own website. Menus change. Logos are trademarks of their respective owners; this site is not affiliated with them.</div>
+    <footer class="site-footer">
+    <div class="${w}">
+      <p>© ${new Date().getFullYear()} ${OWNER}. All rights reserved.</p>
+      <p>Always confirm on the service's own website. Menus change. Logos are trademarks of their respective owners; this site is not affiliated with them.</p>
+    </div>
   </footer>
 </body>
 </html>
@@ -58,12 +62,22 @@ function servicePage(s) {
 
   const steps = s.steps.map((step) => `      <li>${esc(step)}</li>`).join("\n");
 
-  const body = `    <h1>How to cancel ${esc(s.name)}</h1>
-    <p class="meta">${esc(s.category)} · Last verified ${esc(s.lastVerified)}</p>
-    <a class="button" href="${esc(s.cancelUrl)}" target="_blank" rel="noopener">Open ${esc(s.name)} cancel page</a>
-    <div class="difficulty">
-      <div class="bars" aria-hidden="true">${bars}</div>
-      <span>Difficulty: ${s.difficulty} of 5</span>
+  const logo = logoFor(s);
+  const logoHtml = logo
+    ? `<img src="${logo}" alt="${esc(s.name)} logo" width="96" height="96">`
+    : `<span class="logo-fallback" aria-hidden="true">${esc(s.name.charAt(0))}</span>`;
+
+  const body = `    <div class="service-head">
+      <div class="service-info">
+        <h1>How to cancel ${esc(s.name)}</h1>
+        <p class="meta">${esc(s.category)} · Last verified ${esc(s.lastVerified)}</p>
+        <a class="button" href="${esc(s.cancelUrl)}" target="_blank" rel="noopener">Open ${esc(s.name)} cancel page</a>
+        <div class="difficulty">
+          <div class="bars" aria-hidden="true">${bars}</div>
+          <span>Difficulty: ${s.difficulty} of 5</span>
+        </div>
+      </div>
+      <div class="service-logo">${logoHtml}</div>
     </div>
     <ol class="steps">
 ${steps}
@@ -96,7 +110,7 @@ function card(s) {
   const logoHtml = logo
     ? `<img src="${logo}" alt="${esc(s.name)} logo" width="72" height="72" loading="lazy">`
     : `<span class="logo-fallback" aria-hidden="true">${esc(s.name.charAt(0))}</span>`;
-  return `      <a class="card" href="/${esc(s.slug)}/" data-category="${slugify(s.category)}" data-pop="${s.popularity || 0}" data-diff="${s.difficulty}">
+  return `      <a class="card" href="/${esc(s.slug)}/" data-name="${esc(s.name.toLowerCase())}" data-category="${slugify(s.category)}" data-pop="${s.popularity || 0}" data-diff="${s.difficulty}">
         <div class="card-logo">${logoHtml}</div>
         <h2 class="card-name">${esc(s.name)}</h2>
         <p class="card-cta">Cancel ${esc(s.name)} in ${s.steps.length} steps</p>
@@ -115,6 +129,11 @@ function homePage(list) {
 
   const body = `    <h1>How to cancel any subscription</h1>
     <p class="meta">Direct links and exact steps. No hunting through menus.</p>
+
+    <div class="search">
+      <label class="sr-only" for="search">Search platforms</label>
+      <input id="search" type="search" placeholder="Search Netflix, Spotify, Adobe..." autocomplete="off">
+    </div>
 
     <nav class="chips" aria-label="Categories">
       ${chips}
@@ -135,9 +154,11 @@ function homePage(list) {
 ${byPop.map(card).join("\n")}
     </div>
 
+    <p id="empty" hidden>No platform found. Try another name.</p>
+
     <p class="more"><button class="button" id="see-all" type="button">See all</button></p>
     <script src="/app.js" defer></script>`;
-
+    
   return layout({
     title: "How to cancel any subscription",
     description: "Step-by-step guides to cancel Netflix, Spotify and other subscriptions.",

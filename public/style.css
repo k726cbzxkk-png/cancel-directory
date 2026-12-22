@@ -194,3 +194,90 @@ ol.steps li {
 .more { text-align: center; margin: 2rem 0; }
 .more button { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
 .more[hidden] {display: none;}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search {
+  margin: 1.25rem 0 0;
+}
+
+.search input {
+  width: 100%;
+  max-width: 28rem;
+  font: inherit;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.search input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+
+#empty {
+  text-align: center;
+  color: var(--muted);
+  margin: 2rem 0;
+}
+
+.service-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.service-info {
+  min-width: 0;
+}
+
+.service-logo {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.service-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.service-logo .logo-fallback {
+  width: 100%;
+  height: 100%;
+  font-size: 3rem;
+}
+
+@media (max-width: 480px) {
+  .service-logo {
+    width: 84px;
+    height: 84px;
+    padding: 0.6rem;
+  }
+
+  .service-logo .logo-fallback {
+    font-size: 2rem;
+  }
+}
+
+.site-footer p {
+  margin: 0 0 0.5rem;
+}
